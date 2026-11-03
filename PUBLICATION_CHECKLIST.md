@@ -1,48 +1,36 @@
-# Kodi publication checklist
+# Kodi publication checklist — DI.FM 1.0.2
 
-## DI.FM v1.0.1 maintenance release
+This checklist belongs at the **source repository root**, outside `plugin.audio.difm/`.
 
-- [x] Python 3 add-on
-- [x] native Kodi player UI only
-- [x] English and French localisation
-- [x] `LICENSE.txt` included inside `plugin.audio.difm/`
-- [x] platform explicitly restricted to Linux
-- [x] root menu requires configured credentials
-- [x] cached session tied to the configured credentials
-- [x] session re-login logic on HTTP 401/403
-- [x] session cache written atomically with private permissions
-- [x] stream fallback uses lightweight streamed `GET` probes
-- [x] no blind fallback to the first PLS server
-- [x] playback-state writes are atomic
-- [x] kernel-managed playback-state locking with Linux `fcntl.flock()`
-- [x] playback starts without waiting for optional initial Now Playing metadata
-- [x] PO translation headers use valid newline escapes
-- [x] no analytics
-- [x] no direct Kodi database access
-- [x] no forced skin view
+## Implemented in the 1.0.2 candidate
 
-- [x] dead startup metadata plumbing removed
-- [x] unused cached-session helper and session timestamp removed
-- [x] explicit missing-channel validation
-- [x] metadata polling interval set to 15 seconds
+- [x] Native Kodi player; English/French localization; account-based Premium streams
+- [x] Cached sessions, renewal after HTTP 401/403, atomic session storage
+- [x] Portable Windows/Unix playback-state locking and atomic writes
+- [x] Legacy directory-lock compatibility retained for DI.FM updates
+- [x] Playback instance checks to avoid stale track metadata
+- [x] Authenticated redirects disabled and playlist URL validation strengthened
+- [x] Controlled retry of transient track detail failures
+- [x] Favorite channel IDs normalized as strings
+- [x] Non-blocking playback startup, ~15 s metadata polling and stream fallback
+- [x] No bundled Python bytecode or source-repository development files in Kodi addon folder
+- [x] `addon.xml` and `.po` headers set to 1.0.2
 
-## Before publishing v1.0.1
+## Before submitting 1.0.2 to Kodi
 
-- [ ] test several DI.FM stations
-- [ ] verify dynamic Now Playing updates after track changes
-- [ ] test add/remove favourites
-- [ ] stop/restart playback
-- [ ] restart Kodi and verify normal operation
-- [ ] inspect `kodi.log`
-- [ ] run `kodi-addon-checker` against the final source tree
-- [ ] verify no `__pycache__`, `.pyc` or ZIP files are included
-- [ ] perform one final clean-install/update test
+- [ ] Confirm clean upgrade from the currently installed DI.FM release
+- [ ] Play multiple stations and verify metadata/artwork updates
+- [ ] Test add/remove favorites and context-menu status
+- [ ] Test stop/restart and switching quickly between streams
+- [ ] Check `kodi.log` for unexpected errors
+- [ ] Run the official Kodi addon-checker on the final add-on folder
+- [ ] Confirm Kodi package contains `LICENSE.txt` but no `PUBLICATION_CHECKLIST.md`
+- [ ] Submit a new PR from an up-to-date `upstream/omega` branch
 
-## Deferred robustness work
+## Deferred
 
-- [ ] explicitly test stream redirects against `Kodi.Player().getPlayingFile()`
-- [ ] reduce worst-case stream-probe latency during CDN/network outages
-- [x] add useful debug logging for swallowed `current_track()` API errors
-- [ ] normalise favourite/channel IDs defensively
-- [ ] test graceful recovery after temporary network loss
-- [ ] simplify Kodi entry points by moving more logic into `resources/lib/`
+- [ ] Validate JSON authentication payload types (`null`, `[]`, `{}`) and raise `AudioAddictError` when invalid
+- [ ] End-to-end stream redirect / `getPlayingFile()` tests
+- [ ] Temporary network outage/recovery tests
+- [ ] Dynamic changes of credentials while service is active (not necessary for V1)
+- [ ] Optional V2 features: interactive controls, sleep timer, track-level progress

@@ -1,4 +1,4 @@
-# DI.FM for Kodi
+# DI.FM for Kodi — v1.0.2
 
 Unofficial community DI.FM / AudioAddict music add-on for Kodi.
 
@@ -41,7 +41,8 @@ the add-on does not maintain a local channel catalogue cache.
 : Image URL normalisation and Kodi `ListItem` helpers.
 
 `resources/lib/state.py`
-: Small state file stored only inside this add-on's Kodi profile directory.
+: Atomic playback-state storage inside the add-on profile, with portable Windows/Unix
+  file locks and compatibility handling for legacy directory-based locks.
 
 ## Authentication and session handling
 
@@ -59,6 +60,15 @@ cached session and performs one fresh login automatically.
 Changing this setting affects the next time a stream is opened. V1 does not
 interrupt/restart an already playing stream when the quality setting changes.
 
+## Reliability and security in 1.0.2
+
+- Portable cross-process playback-state locking on Windows and Unix-like systems.
+- Playback instance identifiers prevent stale track metadata from previous playbacks.
+- Authentication requests do not automatically follow redirects that could disclose credentials.
+- Playlist and stream destinations receive additional URL validation.
+- Temporary track detail failures are retried with controlled timing.
+- Favourite channel identifiers are normalized consistently.
+
 ## V2 candidates
 
 - per-track progress using a track-by-track playback engine
@@ -70,17 +80,29 @@ interrupt/restart an already playing stream when the quality setting changes.
 
 ## Publication status
 
-This add-on is being submitted to the official Kodi repository.
+This add-on is published as an unofficial Kodi community add-on.
 
 - Kodi Omega compatibility: validated with `kodi-addon-checker`
 - GitHub repository: https://github.com/edouardduliege/kodi-addon-difm
 - Maintainer: Édouard Duliège
-- Official Kodi repository submission: PR #4826 opened against the Omega branch
+- Initial Kodi repository submission: PR #4826 (Omega branch)
 - DI.FM has confirmed that the DI.FM name may be used in text for this unofficial add-on, but requested that the official DI.FM logo not be used
 
 This is an unofficial community add-on. It is not affiliated with, endorsed by, or supported by DI.FM or AudioAddict.
 
 The add-on relies on AudioAddict endpoints that are not supported as a public API and may therefore change without notice.
+
+## Changelog
+
+### 1.0.2
+
+Maintenance release harmonizing the AudioAddict add-on family.
+
+- Portable Windows/Unix state locking and atomic updates.
+- Hardened authenticated requests and playlist URL handling.
+- Improved playback-state isolation and metadata retry behaviour.
+- Normalized favorite IDs and improved diagnostics.
+- Preserved compatibility handling for legacy DI.FM lock directories.
 
 ### 1.0.1
 
